@@ -18,17 +18,20 @@ import { natsConnection } from './services/nats.js';
     if (logMessage != null) {
       const { level } = logMessage;
       switch (level) {
-        case 'fatal':
-          logger.fatal(logMessage);
-          break;
         case 'trace':
           logger.trace(logMessage);
           break;
         case 'debug':
           logger.debug(logMessage);
           break;
+        case 'warn':
+          logger.warn(logMessage);
+          break;
         case 'error':
           logger.error(logMessage);
+          break;
+        case 'fatal':
+          logger.fatal(logMessage);
           break;
         default:
           logger.info(logMessage);
