@@ -48,16 +48,9 @@ if (elastic && elasticConfig) {
   logger = pino({ level: 'trace', ...ecsOpts }, pino.multistream(streams));
 } else {
   // prior validation ensures we only have stdout
-  const transport = pino.transport({
-    targets: [
-      {
-        level: 'trace',
-        target: 'pino/file',
-      },
-    ],
-  }) as Record<string, unknown>;
+  const transport = { targets: [{ level: 'trace', target: 'pino/file' }] };
 
-  logger = pino(transport);
+  logger = pino({ level: 'trace', transport });
 }
 
 export { logger };
